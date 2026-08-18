@@ -263,6 +263,260 @@
             background: #ccc;
             cursor: not-allowed;
         }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(102, 126, 234, 0.4);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes rotateCheckmark {
+            from {
+                transform: rotate(0deg) scale(0);
+            }
+            to {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Apply animations */
+        nav {
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .container {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h1 {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .input-container {
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .empty-state {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .stats {
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .clear-all-btn {
+            animation: fadeIn 1.6s ease-out;
+        }
+
+        .todo-item {
+            animation: slideInLeft 0.4s ease-out;
+        }
+
+        .todo-item.removing {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+
+        /* Enhanced Hover & Focus Effects */
+        .container {
+            animation: pulse 3s infinite;
+        }
+
+        .navbar-logo-icon {
+            animation: bounce 2s infinite;
+        }
+
+        #addBtn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        #addBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        #addBtn:hover::before {
+            left: 100%;
+        }
+
+        .todo-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .todo-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .todo-item:hover::before {
+            left: 100%;
+        }
+
+        /* Checkbox Animation */
+        input[type="checkbox"] {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        input[type="checkbox"]:checked {
+            animation: rotateCheckmark 0.5s ease-out;
+        }
+
+        /* Delete Button Enhancement */
+        .delete-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .delete-btn::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            transition: width 0.3s;
+        }
+
+        .delete-btn:hover::after {
+            width: 100%;
+        }
+
+        /* Text Input Enhancement */
+        #todoInput {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        #todoInput:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* Stat Counter Animation */
+        .stat-value {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .stat-value.updated {
+            animation: bounce 0.5s ease;
+        }
+
+        /* Gradient Animation */
+        .container {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            background-size: 200% 200%;
+            transition: background-position 0.3s ease;
+        }
+
+        .container:hover {
+            background-position: 100% 100%;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .navbar-links {
+                gap: 15px;
+            }
+
+            .navbar-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 20px;
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -353,12 +607,31 @@
             localStorage.setItem('todos', JSON.stringify(todos));
         }
 
+        // Add animation to element
+        function animateElement(element, animationName, duration = 400) {
+            element.style.animation = `${animationName} ${duration}ms ease-out`;
+            setTimeout(() => {
+                element.style.animation = '';
+            }, duration);
+        }
+
+        // Animate stat counter
+        function animateStat(element) {
+            element.classList.add('updated');
+            setTimeout(() => {
+                element.classList.remove('updated');
+            }, 500);
+        }
+
         // Add a new todo
         function addTodo() {
             const text = todoInput.value.trim();
 
             if (text === '') {
-                alert('Please enter a task!');
+                addBtn.style.animation = 'wobble 0.5s ease-in-out';
+                setTimeout(() => {
+                    addBtn.style.animation = '';
+                }, 500);
                 return;
             }
 
@@ -374,14 +647,34 @@
             updateStats();
             todoInput.value = '';
             todoInput.focus();
+
+            // Add success feedback
+            addBtn.textContent = '✓ Added!';
+            addBtn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                addBtn.textContent = 'Add';
+                addBtn.style.transform = '';
+            }, 400);
         }
 
-        // Delete a todo
+        // Delete a todo with animation
         function deleteTodo(id) {
-            todos = todos.filter(todo => todo.id !== id);
-            saveTodos();
-            renderTodos();
-            updateStats();
+            const todoElement = document.querySelector(`[data-todo-id="${id}"]`);
+            
+            if (todoElement) {
+                todoElement.classList.add('removing');
+                setTimeout(() => {
+                    todos = todos.filter(todo => todo.id !== id);
+                    saveTodos();
+                    renderTodos();
+                    updateStats();
+                }, 300);
+            } else {
+                todos = todos.filter(todo => todo.id !== id);
+                saveTodos();
+                renderTodos();
+                updateStats();
+            }
         }
 
         // Toggle todo completion
@@ -395,17 +688,22 @@
             }
         }
 
-        // Clear all completed todos
+        // Clear all completed todos with animation
         function clearCompleted() {
-            const beforeCount = todos.length;
-            todos = todos.filter(todo => !todo.completed);
-            const afterCount = todos.length;
+            const completedElements = document.querySelectorAll('.todo-item.completed');
+            
+            completedElements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.classList.add('removing');
+                }, index * 100);
+            });
 
-            if (beforeCount !== afterCount) {
+            setTimeout(() => {
+                todos = todos.filter(todo => !todo.completed);
                 saveTodos();
                 renderTodos();
                 updateStats();
-            }
+            }, completedElements.length * 100 + 300);
         }
 
         // Render all todos
@@ -414,14 +712,17 @@
 
             if (todos.length === 0) {
                 emptyState.style.display = 'block';
+                animateElement(emptyState, 'fadeIn', 300);
                 return;
             }
 
             emptyState.style.display = 'none';
 
-            todos.forEach(todo => {
+            todos.forEach((todo, index) => {
                 const li = document.createElement('li');
                 li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                li.setAttribute('data-todo-id', todo.id);
+                li.style.animationDelay = `${index * 50}ms`;
 
                 li.innerHTML = `
                     <input
@@ -437,15 +738,27 @@
             });
         }
 
-        // Update statistics
+        // Update statistics with animation
         function updateStats() {
             const total = todos.length;
             const completed = todos.filter(t => t.completed).length;
             const remaining = total - completed;
 
-            totalTodosEl.textContent = total;
-            completedTodosEl.textContent = completed;
-            remainingTodosEl.textContent = remaining;
+            // Animate stat changes
+            if (totalTodosEl.textContent != total) {
+                totalTodosEl.textContent = total;
+                animateStat(totalTodosEl);
+            }
+
+            if (completedTodosEl.textContent != completed) {
+                completedTodosEl.textContent = completed;
+                animateStat(completedTodosEl);
+            }
+
+            if (remainingTodosEl.textContent != remaining) {
+                remainingTodosEl.textContent = remaining;
+                animateStat(remainingTodosEl);
+            }
 
             clearAllBtn.disabled = completed === 0;
         }
@@ -464,12 +777,39 @@
 
         // Event listeners
         addBtn.addEventListener('click', addTodo);
+        addBtn.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.05)';
+        });
+        addBtn.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+        });
+
         todoInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
                 addTodo();
             }
         });
+
+        todoInput.addEventListener('focus', function() {
+            this.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+        });
+
+        todoInput.addEventListener('blur', function() {
+            this.style.boxShadow = '';
+        });
+
         clearAllBtn.addEventListener('click', clearCompleted);
+
+        // Navigation link interactions
+        document.querySelectorAll('.navbar-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+                document.querySelectorAll('.navbar-links a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
 
         // Initialize
         loadTodos();
